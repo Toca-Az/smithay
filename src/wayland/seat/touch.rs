@@ -71,6 +71,19 @@ where
 }
 
 impl<D: SeatHandler + 'static> TouchHandle<D> {
+    /// Returns true if the client owning `surface` has at least one bound `wl_touch`.
+    pub fn has_touch_for_surface(&self, surface: &WlSurface) -> bool {
+        let mut inner = self.arc.known_instances.lock().unwrap();
+        for ptr in &mut *inner {
+            let Ok(ptr) = ptr.upgrade() else {
+                continue;
+            };
+            if ptr.id().same_client_as(&surface.id()) {
+                return true;
+            }
+        }
+        false
+    }
     /// Attempt to retrieve a [`TouchHandle`] from an existing resource
     ///
     /// May return `None` for a valid `WlTouch` that was created without
