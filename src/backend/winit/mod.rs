@@ -660,6 +660,12 @@ impl<F: FnMut(WinitEvent)> ApplicationHandler for WinitEventLoopApp<'_, F> {
                             },
                         };
                         (self.callback)(WinitEvent::Input(event));
+                        let frame = InputEvent::TouchFrame {
+                            event: WinitTouchFrameEvent {
+                                time: self.timestamp(),
+                            },
+                        };
+                        (self.callback)(WinitEvent::Input(frame));
                     }
                     PointerSource::TabletTool { kind, data } => {
                         let size = window.surface_size();
@@ -715,6 +721,12 @@ impl<F: FnMut(WinitEvent)> ApplicationHandler for WinitEventLoopApp<'_, F> {
                             };
 
                             (self.callback)(WinitEvent::Input(event));
+                            let frame = InputEvent::TouchFrame {
+                                event: WinitTouchFrameEvent {
+                                    time: self.timestamp(),
+                                },
+                            };
+                            (self.callback)(WinitEvent::Input(frame));
                         }
                         ElementState::Released => {
                             let size = window.surface_size();
@@ -738,6 +750,12 @@ impl<F: FnMut(WinitEvent)> ApplicationHandler for WinitEventLoopApp<'_, F> {
                             };
 
                             (self.callback)(WinitEvent::Input(event));
+                            let frame = InputEvent::TouchFrame {
+                                event: WinitTouchFrameEvent {
+                                    time: self.timestamp(),
+                                },
+                            };
+                            (self.callback)(WinitEvent::Input(frame));
                         }
                     },
                     ButtonSource::TabletTool { kind, button, data } => {
